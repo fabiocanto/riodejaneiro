@@ -284,3 +284,5 @@ inicio 18:29:01
 presenca inicio 18:29:01
 presenca ok 18:29:10
 props inicio 18:29:10
+inicio 17:17:44
+presenca inicio 17:17:44
