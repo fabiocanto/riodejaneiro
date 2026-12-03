@@ -294,3 +294,14 @@ presenca ok 21:41:24
 props inicio 21:41:24
 inicio 06:10:59
 presenca inicio 06:10:59
+inicio 10:40:54
+presenca inicio 10:40:54
+presenca ok 10:41:02
+props inicio 10:41:02
+props ok 10:45:12
+votos inicio 10:45:12
+votos ok 10:45:21
+prefeitura inicio 10:45:21
+prefeitura ok 10:48:05
+validacao inicio 10:48:05
+validacao ok 10:48:05
