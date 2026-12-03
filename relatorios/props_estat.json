@@ -1,20 +1,20 @@
 {
  "total_por_lista": {
-  "LeiInt": 2781,
+  "LeiInt": 2801,
   "LeiCompInt": 135,
   "EmendaInt": 8,
-  "DecretoInt": 207,
+  "DecretoInt": 213,
   "ResolucaoInt": 9,
-  "IndInt": 12299,
-  "mocaoInt": 43005,
-  "ReqInfInt": 1220,
-  "ReqInt": 1592
+  "IndInt": 12447,
+  "mocaoInt": 43695,
+  "ReqInfInt": 1243,
+  "ReqInt": 1621
  },
  "sem_autor_conhecido": {
   "LeiInt": 11,
   "LeiCompInt": 11,
   "EmendaInt": 3,
-  "DecretoInt": 8,
+  "DecretoInt": 9,
   "ResolucaoInt": 1,
   "IndInt": 26,
   "mocaoInt": 2,
@@ -24,7 +24,7 @@
  "autores_nao_mapeados": {
   "MESA DIRETORA": 73,
   "PODER EXECUTIVO": 22,
-  "COMISSAO DE CONSTITUICAO JUSTICA E REDACAO": 20,
+  "COMISSAO DE CONSTITUICAO JUSTICA E REDACAO": 21,
   "COMISSAO DE OBRAS PUBLICAS E INFRAESTRUTURA": 17,
   "COMISSAO DE FINANCAS ORCAMENTO E FISCALIZACAO FINANCEIRA": 11,
   "PASTOR DEANGELES PERCY": 11,
@@ -63,5 +63,5 @@
   "LEONEL BRIZOLA": 1,
   "MARCELO ARAR": 1
  },
- "linhas_gravadas": 61169
+ "linhas_gravadas": 62084
 }
