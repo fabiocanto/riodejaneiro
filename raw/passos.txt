@@ -305,3 +305,14 @@ prefeitura inicio 10:45:21
 prefeitura ok 10:48:05
 validacao inicio 10:48:05
 validacao ok 10:48:05
+inicio 17:27:25
+presenca inicio 17:27:25
+presenca ok 17:27:43
+props inicio 17:27:43
+props ok 18:07:50
+votos inicio 18:07:50
+votos ok 18:08:04
+prefeitura inicio 18:08:04
+prefeitura ok 18:10:52
+validacao inicio 18:10:52
+validacao ok 18:10:52

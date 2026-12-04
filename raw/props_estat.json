@@ -1,14 +1,14 @@
 {
  "total_por_lista": {
-  "LeiInt": 2801,
+  "LeiInt": 2810,
   "LeiCompInt": 135,
   "EmendaInt": 8,
-  "DecretoInt": 213,
+  "DecretoInt": 214,
   "ResolucaoInt": 9,
-  "IndInt": 12447,
-  "mocaoInt": 43695,
+  "IndInt": 12508,
+  "mocaoInt": 43818,
   "ReqInfInt": 1243,
-  "ReqInt": 1621
+  "ReqInt": 1632
  },
  "sem_autor_conhecido": {
   "LeiInt": 11,
@@ -49,6 +49,7 @@
   "COMISSAO DE MEIO AMBIENTE": 1,
   "VERADOR FELIPE BORO": 1,
   "DR. DR. ROGERIO AMORIM": 1,
+  "PROFESSOR MARCELO MARTINS": 1,
   "ADILSON PIRES": 1,
   "AMERICO CAMARGO": 1,
   "FRANCISCO ALENCAR": 1,
@@ -60,8 +61,7 @@
   "LICIA CANINE - RUCA": 1,
   "SERGIO CABRAL": 1,
   "ALEXANDRE ARRAES": 1,
-  "LEONEL BRIZOLA": 1,
-  "MARCELO ARAR": 1
+  "LEONEL BRIZOLA": 1
  },
- "linhas_gravadas": 62084
+ "linhas_gravadas": 62289
 }
