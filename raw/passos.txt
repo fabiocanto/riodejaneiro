@@ -318,3 +318,5 @@ validacao inicio 18:10:52
 validacao ok 18:10:52
 inicio 17:31:05
 presenca inicio 17:31:05
+inicio 17:28:17
+presenca inicio 17:28:17
