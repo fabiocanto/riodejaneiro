@@ -320,3 +320,14 @@ inicio 17:31:05
 presenca inicio 17:31:05
 inicio 17:28:17
 presenca inicio 17:28:17
+inicio 22:09:12
+presenca inicio 22:09:12
+presenca ok 22:09:21
+props inicio 22:09:21
+props ok 22:42:43
+votos inicio 22:42:43
+votos ok 22:42:56
+prefeitura inicio 22:42:56
+prefeitura ok 22:45:56
+validacao inicio 22:45:56
+validacao ok 22:45:57
