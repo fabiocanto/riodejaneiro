@@ -346,3 +346,5 @@ prefeitura inicio 23:48:17
 prefeitura ok 23:51:19
 validacao inicio 23:51:19
 validacao ok 23:51:19
+inicio 02:06:51
+presenca inicio 02:06:51
