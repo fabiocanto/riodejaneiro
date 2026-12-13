@@ -357,3 +357,5 @@ votos inicio 02:00:10
 votos ok 02:02:10
 prefeitura inicio 02:02:10
 validacao inicio 02:02:11
+inicio 00:40:13
+presenca inicio 00:40:13
