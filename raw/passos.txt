@@ -359,3 +359,12 @@ prefeitura inicio 02:02:10
 validacao inicio 02:02:11
 inicio 00:40:13
 presenca inicio 00:40:13
+inicio 05:41:56
+presenca inicio 05:41:56
+presenca ok 05:42:04
+props inicio 05:42:04
+props ok 05:49:33
+votos inicio 05:49:33
+votos ok 05:51:31
+prefeitura inicio 05:51:31
+validacao inicio 05:51:32
