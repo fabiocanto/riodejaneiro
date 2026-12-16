@@ -46,4 +46,5 @@ echo "[$(date -u +%FT%TZ)] cron agendado. Rodando a primeira coleta/publicação
 cd "$APP_DIR" && ./deploy/run_atualizar.sh >> /var/log/site/atualizar.log 2>&1
 echo "[$(date -u +%FT%TZ)] primeira rodada terminou (ver /var/log/site/atualizar.log). Container segue de pé para o cron."
 
-tail -F /var/log/site/atualizar.log /var/log/site/noticias.log
+touch /var/log/site/noticias.log
+tail -n +1 -F /var/log/site/atualizar.log /var/log/site/noticias.log
