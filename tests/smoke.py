@@ -1,9 +1,10 @@
 """Abre o site gerado num navegador de verdade e confere o básico. Falha => não publica.
 uso: python tests/smoke.py PASTA_DO_SITE"""
-import sys, threading, http.server, functools, socketserver
+import sys, os, json, threading, http.server, functools, socketserver
 from playwright.sync_api import sync_playwright
 
 pasta = sys.argv[1]
+N_CANON = len(json.load(open(os.path.join(os.path.dirname(__file__), '..', 'baseline', 'canon.json'), encoding='utf-8')))
 H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=pasta)
 H.log_message = lambda *a, **k: None
 srv = socketserver.TCPServer(('127.0.0.1', 0), H)
@@ -28,7 +29,7 @@ with sync_playwright() as p:
     assert sw0 <= cw0 + 1, 'rolagem horizontal na página inicial: scrollWidth=%d clientWidth=%d' % (sw0, cw0)
     pg.goto(base + '#camara'); pg.wait_for_selector('ul#lst li')
     n = pg.locator('ul#lst li').count() + pg.locator('ul#lst2 li').count()
-    assert n == 60, 'lista de vereadores com %d nomes' % n
+    assert n == N_CANON, 'lista de vereadores com %d nomes (esperado %d)' % (n, N_CANON)
     sw = pg.evaluate('document.documentElement.scrollWidth')
     cw = pg.evaluate('document.documentElement.clientWidth')
     assert sw <= cw + 1, 'rolagem horizontal na tela estreita: scrollWidth=%d clientWidth=%d' % (sw, cw)
@@ -87,4 +88,4 @@ _rede_externa = ('ERR_NAME_NOT_RESOLVED', 'ERR_TUNNEL_CONNECTION_FAILED',
                   'ERR_FAILED', 'CORS policy', 'goatcounter')
 erros = [e for e in erros if 'favicon' not in e and not any(c in e for c in _rede_externa)]
 assert not erros, erros
-print('smoke ok: 60 vereadores, abas, busca, sem erros')
+print('smoke ok: %d vereadores, abas, busca, sem erros' % N_CANON)

@@ -11,7 +11,15 @@ MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'a
 TIPOS = [('PROJETO DE LEI COMPLEMENTAR', 'PLC'), ('PROJETO DE DECRETO LEGISLATIVO', 'PDL'), ('PROJETO DE RESOLUCAO', 'PR'),
          ('PROPOSTA DE EMENDA', 'PELOM'), ('PROJETO DE LEI', 'PL')]
 RECENTE_DIAS = 21  # reler documentos dos últimos dias (a Câmara pode corrigir)
-ALIAS = {}
+# grafias que aparecem nas transcrições -> nome em baseline/canon.json (chaves já normalizadas)
+ALIAS = {
+    'PROF. MARCELO MARTINS': 'PROFESSOR MARCELO MARTINS',
+    'MARCELO DOS SANTOS MARTINS': 'PROFESSOR MARCELO MARTINS',
+    'PASTOR DEANGELES PERCY': 'DEANGELES PERCY',
+    'WELLINGTON DIAS': 'WELINGTON DIAS',
+    'WILLIAN SIRI': 'WILLIAM SIRI',
+    'WILLIAM COELHO': 'WILLIAN COELHO',
+}
 
 
 def _chave(pos):
