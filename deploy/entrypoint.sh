@@ -14,11 +14,14 @@ mkdir -p "$STATE_DIR/baseline" "$STATE_DIR/raw" "$SITE_DIR" /var/log/site
 
 echo "[$(date -u +%FT%TZ)] preparando ambiente..."
 apt-get update -qq
-apt-get install -y -qq --no-install-recommends cron rsync openssl curl ca-certificates >/tmp/apt.log 2>&1
+apt-get install -y -qq --no-install-recommends cron rsync openssl curl ca-certificates libatomic1 >/tmp/apt.log 2>&1 \
+  || { echo "ERRO no apt-get:"; tail -20 /tmp/apt.log; }
 
 cd "$APP_DIR"
 pip install --no-cache-dir -q -r requirements.txt
-python -m playwright install --with-deps chromium >/tmp/playwright-install.log 2>&1
+python -m playwright install --with-deps chromium >/tmp/playwright-install.log 2>&1 \
+  && echo "[$(date -u +%FT%TZ)] navegador do Playwright instalado." \
+  || { echo "ERRO instalando o navegador do Playwright:"; tail -30 /tmp/playwright-install.log; }
 
 bash deploy/link_state.sh
 
