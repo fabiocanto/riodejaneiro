@@ -1,5 +1,5 @@
 #!/bin/bash
-# Entrypoint do container "builder" (VPS Hostinger) do site carrapeta/radarcarioca.
+# Entrypoint do container "builder" (VPS Hostinger) do site radarcarioca.com.br.
 # Atualiza o código deste repositório, instala dependências, agenda o cron nos mesmos
 # horários do .github/workflows e já roda uma coleta/publicação inicial.
 # Este arquivo faz parte do repositório e é buscado a cada reinício do container, então

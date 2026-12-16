@@ -81,7 +81,7 @@ srv.shutdown()
 # acontecem no site real: (1) domínio bloqueado/fora do ar neste ambiente de teste, sem
 # acesso a domínios externos além do necessário — vira erro de rede (DNS/túnel) no console;
 # (2) o GoatCounter recusa por CORS uma origem de teste tipo http://127.0.0.1:porta, já que
-# ele só libera o domínio de verdade do site (carrapeta.com.br) — isso gera um aviso de
+# ele só libera o domínio de verdade do site (radarcarioca.com.br) — isso gera um aviso de
 # "blocked by CORS policy" seguido de um "Failed to load resource: net::ERR_FAILED" genérico
 # (sem a URL). Nenhum dos dois é bug: no site publicado, a origem é a de verdade e passa.
 _rede_externa = ('ERR_NAME_NOT_RESOLVED', 'ERR_TUNNEL_CONNECTION_FAILED',

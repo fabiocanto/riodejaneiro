@@ -1,6 +1,6 @@
 name: Verificar se o site está no ar
 
-# Confere periodicamente se https://carrapeta.com.br responde normalmente.
+# Confere periodicamente se https://radarcarioca.com.br responde normalmente.
 # Isso é independente da coleta de dados: aqui só importa se o site publicado está acessível.
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
       - name: Checar o site
         id: check
         run: |
-          CODE=$(curl -sS -L -o /tmp/body.html -w "%{http_code}" -m 20 "https://carrapeta.com.br/" || echo "000")
+          CODE=$(curl -sS -L -o /tmp/body.html -w "%{http_code}" -m 20 "https://radarcarioca.com.br/" || echo "000")
           echo "código HTTP: $CODE"
           OK=1
           if [ "$CODE" != "200" ]; then OK=0; fi
@@ -35,12 +35,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh label create site-fora-do-ar --repo "$GITHUB_REPOSITORY" --color b60205 --description "O site carrapeta.com.br não respondeu normalmente" --force
+          gh label create site-fora-do-ar --repo "$GITHUB_REPOSITORY" --color b60205 --description "O site radarcarioca.com.br não respondeu normalmente" --force
           RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           N=$(gh issue list --repo "$GITHUB_REPOSITORY" --label site-fora-do-ar --state open --json number --jq length)
           if [ "$N" = "0" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" --label site-fora-do-ar \
-              --title "🔴 carrapeta.com.br não respondeu normalmente" \
+              --title "🔴 radarcarioca.com.br não respondeu normalmente" \
               --body "Código HTTP recebido: ${{ steps.check.outputs.code }}. Detalhes: $RUN_URL"
           else
             NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --label site-fora-do-ar --state open --json number --jq '.[0].number')

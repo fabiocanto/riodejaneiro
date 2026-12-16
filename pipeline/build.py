@@ -132,13 +132,13 @@ def main(raw, out, hoje):
     json.dump(prefeitura_data(raw, baseline_dir), open(os.path.join(out, 'data', 'prefeitura.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(noticias_data(raw, baseline_dir), open(os.path.join(out, 'data', 'noticias.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     open(os.path.join(out, '.nojekyll'), 'w').write('')
-    open(os.path.join(out, 'CNAME'), 'w').write('carrapeta.com.br\n')
+    open(os.path.join(out, 'CNAME'), 'w').write('radarcarioca.com.br\n')
     open(os.path.join(out, 'robots.txt'), 'w').write(
-        'User-agent: *\nAllow: /\nSitemap: https://carrapeta.com.br/sitemap.xml\n')
+        'User-agent: *\nAllow: /\nSitemap: https://radarcarioca.com.br/sitemap.xml\n')
     open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        '<url><loc>https://carrapeta.com.br/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq></url>\n'
+        '<url><loc>https://radarcarioca.com.br/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq></url>\n'
         '</urlset>\n' % hoje.isoformat())
     os.makedirs(os.path.join(out, 'assets'), exist_ok=True)
     for fn in ('favicon.svg', 'og-image.png'):
