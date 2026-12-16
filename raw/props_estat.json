@@ -1,17 +1,17 @@
 {
  "total_por_lista": {
-  "LeiInt": 2830,
+  "LeiInt": 2831,
   "LeiCompInt": 135,
   "EmendaInt": 8,
   "DecretoInt": 216,
   "ResolucaoInt": 9,
   "IndInt": 12687,
-  "mocaoInt": 44623,
-  "ReqInfInt": 1250,
+  "mocaoInt": 44970,
+  "ReqInfInt": 1255,
   "ReqInt": 1656
  },
  "sem_autor_conhecido": {
-  "LeiInt": 11,
+  "LeiInt": 12,
   "LeiCompInt": 10,
   "EmendaInt": 3,
   "DecretoInt": 9,
@@ -23,8 +23,8 @@
  },
  "autores_nao_mapeados": {
   "MESA DIRETORA": 73,
+  "PODER EXECUTIVO": 23,
   "COMISSAO DE CONSTITUICAO JUSTICA E REDACAO": 23,
-  "PODER EXECUTIVO": 22,
   "COMISSAO DE OBRAS PUBLICAS E INFRAESTRUTURA": 18,
   "COMISSAO DE EDUCACAO": 12,
   "COMISSAO DE FINANCAS ORCAMENTO E FISCALIZACAO FINANCEIRA": 11,
@@ -63,5 +63,5 @@
   "FRANCISCO MILANI": 1,
   "GUILHERME HAESER": 1
  },
- "linhas_gravadas": 63327
+ "linhas_gravadas": 63679
 }
