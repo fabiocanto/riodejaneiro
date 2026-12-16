@@ -20,24 +20,14 @@ cd "$APP_DIR"
 pip install --no-cache-dir -q -r requirements.txt
 python -m playwright install --with-deps chromium >/tmp/playwright-install.log 2>&1
 
-# baseline/ do git tem a semente inicial (canon.json etc.); só copiamos pro volume
-# persistente na primeira vez — depois o volume manda (ele é a "última versão boa" real).
-if [ ! -f "$STATE_DIR/baseline/canon.json" ]; then
-  cp -r baseline/. "$STATE_DIR/baseline/"
-  echo "[$(date -u +%FT%TZ)] baseline inicial copiada da semente do repositório."
-fi
-
-rm -rf "$APP_DIR/baseline" "$APP_DIR/raw"
-ln -s "$STATE_DIR/baseline" "$APP_DIR/baseline"
-ln -s "$STATE_DIR/raw" "$APP_DIR/raw"
-
-chmod +x deploy/*.sh
+bash deploy/link_state.sh
 
 # cron nos mesmos horários UTC do .github/workflows (47 8 = atualizar ; 7 9 e 7 19 = notícias)
 cat > /etc/cron.d/site <<CRON
-47 8 * * * root cd $APP_DIR && git fetch -q --depth 1 origin main && git reset -q --hard origin/main && ./deploy/run_atualizar.sh >> /var/log/site/atualizar.log 2>&1
-7 9 * * * root cd $APP_DIR && git fetch -q --depth 1 origin main && git reset -q --hard origin/main && ./deploy/run_noticias.sh >> /var/log/site/noticias.log 2>&1
-7 19 * * * root cd $APP_DIR && git fetch -q --depth 1 origin main && git reset -q --hard origin/main && ./deploy/run_noticias.sh >> /var/log/site/noticias.log 2>&1
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+47 8 * * * root /opt/app/deploy/cron_run.sh atualizar >> /var/log/site/atualizar.log 2>&1
+7 9 * * * root /opt/app/deploy/cron_run.sh noticias >> /var/log/site/noticias.log 2>&1
+7 19 * * * root /opt/app/deploy/cron_run.sh noticias >> /var/log/site/noticias.log 2>&1
 CRON
 chmod 0644 /etc/cron.d/site
 /usr/sbin/cron
