@@ -88,6 +88,12 @@ _rede_externa = ('ERR_NAME_NOT_RESOLVED', 'ERR_TUNNEL_CONNECTION_FAILED',
                   'ERR_CONNECTION_REFUSED', 'ERR_CONNECTION_RESET',
                   'ERR_INTERNET_DISCONNECTED', 'ERR_PROXY_CONNECTION_FAILED',
                   'ERR_FAILED', 'CORS policy', 'goatcounter')
-erros = [e for e in erros if 'favicon' not in e and not any(c in e for c in _rede_externa)]
+# (3) a imagem do contador vem de /contador/, que só existe no servidor web da VPS (ele repassa
+# para o GoatCounter); o servidor local deste teste responde 404, e o console repete isso numa
+# linha genérica sem a URL. O próprio código remove a imagem quando ela não carrega.
+_contador_404 = any('/contador/' in e for e in erros)
+erros = [e for e in erros if 'favicon' not in e and '/contador/' not in e
+         and not (_contador_404 and 'status of 404' in e)
+         and not any(c in e for c in _rede_externa)]
 assert not erros, erros
 print('smoke ok: %d vereadores, abas, busca, sem erros' % N_CANON)

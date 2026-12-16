@@ -538,15 +538,15 @@ function route(){var m=/^#v(\d+)$/.exec(location.hash),s=/^#busca:(.*)$/.exec(lo
 window.addEventListener("hashchange",route);route();loadNoticias();
 document.getElementById("foot-notes").innerHTML="Fontes: "+A(URL_FREQ,"frequência")+" · "+A(URL_VOT,"discursos e votações")+" · "+A(PL+"pl","processo legislativo")+". Atualizado em {{DATA}}.";
 })();
-// Contador de acessos (GoatCounter, sem dado pessoal). O endpoint de contagem não manda
-// cabeçalho de CORS, então fetch() por JavaScript não funciona entre domínios — por isso
-// usamos uma <img>, que não precisa de CORS pra só ser exibida. Se o serviço estiver fora
-// do ar, a imagem simplesmente não carrega (onerror remove o elemento) — não afeta o site.
+// Contador de acessos (GoatCounter, sem dado pessoal). A imagem vem do próprio domínio
+// (/contador/ é repassado pelo servidor web da VPS para carrapeta.goatcounter.com/counter/),
+// porque bloqueadores de anúncio trocam imagens do goatcounter.com por um pixel transparente.
+// Se o serviço estiver fora do ar, a imagem não carrega (onerror remove o elemento) — não afeta o site.
 (function(){
  var p=document.getElementById('visit-count');
  if(!p)return;
  var img=document.createElement('img');
- img.src='https://carrapeta.goatcounter.com/counter/TOTAL.svg';
+ img.src='/contador/TOTAL.svg';
  img.alt='Contador de acessos ao todo';
  img.style.width='200px';
  img.style.height='80px';
