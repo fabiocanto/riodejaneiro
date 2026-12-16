@@ -32,9 +32,11 @@ fi
 
 python pipeline/validate.py raw baseline raw/relatorio.md
 rc_validate=$?
-cat raw/relatorio.md 2>/dev/null
 if [ "$rc_validate" -ne 0 ]; then
   echo "=== $(date -u +%FT%TZ) atualizar: TRAVA DE QUALIDADE REPROVOU — site mantém última versão boa ==="
+  echo "--- motivo(s) (seção Erros do relatório) ---"
+  awk '/^## Erros/{f=1; next} /^## /{f=0} f && NF' raw/relatorio.md | sed 's/^/ERRO_VALIDACAO: /'
+  echo "--- fim dos motivos ---"
   exit 1
 fi
 
