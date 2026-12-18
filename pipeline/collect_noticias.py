@@ -25,7 +25,13 @@ FONTES = [
     ('Diário do Rio', 'https://diariodorio.com/feed/', 'diariodorio.com'),
     ('Correio da Manhã', 'https://www.correiodamanha.com.br/feed', 'correiodamanha.com.br'),
     ('Prefeitura do Rio', 'https://prefeitura.rio/feed/', 'prefeitura.rio'),
-    ('Câmara Municipal do Rio', 'https://www.camara.rio/noticias/feed', 'camara.rio'),
+    # O endereço antigo (www.camara.rio/noticias/feed) passou a responder 404: a seção de
+    # notícias do site da Câmara fica em /comunicacao/noticias. O site roda Joomla com K2,
+    # onde o feed de uma listagem é a própria URL com ?format=feed — é o que a seção
+    # /plano-diretor/noticias oferece em "Assinar este feed RSS". Se este endereço também
+    # não servir, a coleta registra o aviso e segue: a seção da Câmara continua sendo
+    # preenchida pelas outras fontes, como vinha acontecendo.
+    ('Câmara Municipal do Rio', 'https://www.camara.rio/comunicacao/noticias?format=feed', 'camara.rio'),
 ]
 
 # URLs com estas palavras são opinião/coluna/blog — nunca factual, nunca entram
