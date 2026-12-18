@@ -8,6 +8,21 @@ set -u
 cd /opt/app
 echo "=== $(date -u +%FT%TZ) noticias: início ==="
 
+# O feed de notícias da Câmara (www.camara.rio) manda a cadeia de certificados incompleta,
+# igual aos servidores de dados. Sem este pacote, o Python recusa a conexão e o feed da
+# Câmara falha em TODA rodada. Só exporta se o pacote foi montado de verdade: apontar para
+# um arquivo inexistente faria todos os outros feeds (que funcionam) falharem também.
+pipeline/montar_certificados.sh /tmp/ca-camara.pem > /tmp/certs_noticias.log 2>&1
+echo "--- certificados (diagnóstico) ---"
+cat /tmp/certs_noticias.log
+if [ -s /tmp/ca-camara.pem ]; then
+  export REQUESTS_CA_BUNDLE=/tmp/ca-camara.pem
+  export CURL_CA_BUNDLE=/tmp/ca-camara.pem
+else
+  echo "AVISO: pacote não foi montado; seguindo com os certificados padrão."
+fi
+echo "--- fim certificados ---"
+
 # Pasta de trabalho própria e vazia: raw/ na VPS é persistente e pode guardar a coleta de
 # uma rodada "atualizar" que falhou ou reprovou. Sem isto, o build usaria esses dados não
 # conferidos e o update_baseline.py os gravaria como "última versão boa".
