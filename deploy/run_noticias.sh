@@ -8,13 +8,17 @@ set -u
 cd /opt/app
 echo "=== $(date -u +%FT%TZ) noticias: início ==="
 
-mkdir -p raw
-python pipeline/collect_noticias.py raw || echo "coleta de notícias deu erro (seguindo com as últimas boas)"
-python pipeline/validate_noticias.py raw baseline raw/relatorio_noticias.md
-cat raw/relatorio_noticias.md 2>/dev/null
+# Pasta de trabalho própria e vazia: raw/ na VPS é persistente e pode guardar a coleta de
+# uma rodada "atualizar" que falhou ou reprovou. Sem isto, o build usaria esses dados não
+# conferidos e o update_baseline.py os gravaria como "última versão boa".
+RAW=/tmp/raw_noticias
+rm -rf /tmp/raw_noticias && mkdir -p /tmp/raw_noticias
+python pipeline/collect_noticias.py "$RAW" || echo "coleta de notícias deu erro (seguindo com as últimas boas)"
+python pipeline/validate_noticias.py "$RAW" baseline "$RAW/relatorio_noticias.md"
+cat "$RAW/relatorio_noticias.md" 2>/dev/null
 
 rm -rf /tmp/_site_new
-python pipeline/build.py raw /tmp/_site_new
+python pipeline/build.py "$RAW" /tmp/_site_new
 if [ $? -ne 0 ]; then
   echo "=== $(date -u +%FT%TZ) noticias: GERAÇÃO DO SITE FALHOU — site mantém última versão boa ==="
   exit 1
@@ -27,5 +31,5 @@ if [ $? -ne 0 ]; then
 fi
 
 rsync -a --delete /tmp/_site_new/ /site/
-python pipeline/update_baseline.py raw baseline
+python pipeline/update_baseline.py "$RAW" baseline
 echo "=== $(date -u +%FT%TZ) noticias: OK — site republicado ==="

@@ -14,6 +14,10 @@ cat /tmp/certs.log
 echo "--- fim certificados ---"
 
 mkdir -p raw
+# raw/ é persistente na VPS: apaga a coleta da rodada anterior, para que um coletor que
+# falhe hoje não deixe para trás arquivos velhos que pareçam desta rodada.
+rm -f raw/presenca.json raw/props.json raw/props_estat.json raw/votos.json raw/votos_debug.json \
+      raw/relatorio.md raw/prefeitura_ok raw/noticias_ok
 cp baseline/canon.json raw/canon.json
 cp baseline/votos_cache.json raw/votos_cache.json 2>/dev/null || true
 
