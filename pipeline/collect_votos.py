@@ -123,7 +123,7 @@ def main(canon_path, cache_path, saida, hoje=None):
         except Exception as e:  # falha pontual não derruba a coleta; é contada e conferida depois
             falhas.append('%s: %s' % (i[:8], e))
             return 'FALHA'
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(3) as ex:   # menos conexões ao mesmo tempo no servidor da Câmara (ver PAUSA_APL em common.py)
         for i, r in zip(pend, ex.map(baixar, pend)):
             if r != 'FALHA': cache[i] = r
     docs, dropped, debug = [], 0, []

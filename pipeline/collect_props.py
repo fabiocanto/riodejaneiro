@@ -55,7 +55,7 @@ def main(canon_path, saida, estat_path=None):
     canon = json.load(open(canon_path, encoding='utf-8'))
     idx = {norm_name(c): i for i, c in enumerate(canon)}
     sess = sessao()
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(2) as ex:   # menos conexões ao mesmo tempo no servidor da Câmara (ver PAUSA_APL em common.py)
         res = list(ex.map(lambda p: coletar_view(p[0], p[1], sess), enumerate(VIEWS)))
     final, sem_autor, desc = [], collections.Counter(), collections.Counter()
     tot_view = {}
