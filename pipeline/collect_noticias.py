@@ -134,7 +134,10 @@ def coletar(s, agora=None):
     candidatos, erros, vistos = [], [], set()
     for nome, feed_url, dominio in FONTES:
         try:
-            texto = get(s, feed_url)
+            # O feed da Câmara é montado na hora pelo Joomla e demora: na primeira
+            # rodada com o endereço novo ele estourou os 45s normais de leitura.
+            espera = (10, 120) if 'camara.rio' in feed_url else (10, 45)
+            texto = get(s, feed_url, timeout=espera)
             itens = _parse_feed(texto)
         except Exception as e:
             erros.append('%s (%s): %s' % (nome, feed_url, e))

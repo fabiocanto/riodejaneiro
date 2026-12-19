@@ -55,7 +55,7 @@ def _espera_por_recusa(n):
         return espera
 
 
-def get(s, url, tries=4):
+def get(s, url, tries=4, timeout=(10, 45)):
     """GET com tentativas; devolve texto. Levanta erro se não conseguir (a coleta então falha e não publica)."""
     last = None
     recusas = 0
@@ -63,7 +63,7 @@ def get(s, url, tries=4):
     while tentativa < tries:
         _esperar_a_vez(url)
         try:
-            r = s.get(url, timeout=(10, 45))
+            r = s.get(url, timeout=timeout)
             if r.status_code == 200:
                 return decodificar(r.content)
             last = 'HTTP %s' % r.status_code
