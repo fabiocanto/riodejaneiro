@@ -25,13 +25,14 @@ FONTES = [
     ('Diário do Rio', 'https://diariodorio.com/feed/', 'diariodorio.com'),
     ('Correio da Manhã', 'https://www.correiodamanha.com.br/feed', 'correiodamanha.com.br'),
     ('Prefeitura do Rio', 'https://prefeitura.rio/feed/', 'prefeitura.rio'),
-    # O endereço antigo (www.camara.rio/noticias/feed) passou a responder 404: a seção de
-    # notícias do site da Câmara fica em /comunicacao/noticias. O site roda Joomla com K2,
-    # onde o feed de uma listagem é a própria URL com ?format=feed — é o que a seção
-    # /plano-diretor/noticias oferece em "Assinar este feed RSS". Se este endereço também
-    # não servir, a coleta registra o aviso e segue: a seção da Câmara continua sendo
-    # preenchida pelas outras fontes, como vinha acontecendo.
-    ('Câmara Municipal do Rio', 'https://www.camara.rio/comunicacao/noticias?format=feed', 'camara.rio'),
+    # Não há fonte própria da Câmara aqui, e isso é de propósito. O site dela (Joomla+K2)
+    # não oferece mais um feed que funcione: /noticias/feed responde 404 e o endereço da
+    # seção atual, /comunicacao/noticias?format=feed, aceita a conexão e nunca responde
+    # (testado com 45s e com 120s de espera, em rodadas de 18 e 19/12/2026). A listagem em
+    # si, https://www.camara.rio/comunicacao/noticias, está no ar e atualizada, então um dia
+    # vale ler o HTML dela ou perguntar à Câmara se existe feed. Enquanto isso a seção
+    # "Notícias da Câmara" do site continua cheia: as notícias são separadas por assunto
+    # (PADRAO_CAMARA, abaixo), não por fonte, e vêm dos outros veículos desta lista.
 ]
 
 # URLs com estas palavras são opinião/coluna/blog — nunca factual, nunca entram
@@ -134,10 +135,7 @@ def coletar(s, agora=None):
     candidatos, erros, vistos = [], [], set()
     for nome, feed_url, dominio in FONTES:
         try:
-            # O feed da Câmara é montado na hora pelo Joomla e demora: na primeira
-            # rodada com o endereço novo ele estourou os 45s normais de leitura.
-            espera = (10, 120) if 'camara.rio' in feed_url else (10, 45)
-            texto = get(s, feed_url, timeout=espera)
+            texto = get(s, feed_url)
             itens = _parse_feed(texto)
         except Exception as e:
             erros.append('%s (%s): %s' % (nome, feed_url, e))
